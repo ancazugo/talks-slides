@@ -1,0 +1,425 @@
+---
+title: "Scaling the [Urban Forest]{.green}: An Integrated Framework for Managing Cities"
+subtitle: "From Data to Product (Imperial 2025)"
+author: "Andrés C. Zúñiga-González"
+institute: University of Cambridge
+date: "10/03/2025"
+slide-number: c/t
+format: 
+    revealjs: 
+        theme: [simple, assets/styles/custom.scss]
+        
+        footer: "![](https://www.cam.ac.uk/sites/default/files/university-cambridge-full-colour-preferred-logo-transparency-2362x491.png)"
+mermaid:
+    theme: forest
+    look: handDrawn
+mermaid-format: svg
+extensions:
+  animate:
+    delay: 5s
+    duration: 10s
+    repeat: 3
+---
+
+# A bit about me
+
+## Who am I?
+
+::: column
+![](https://ancazugo.github.io/assets/images/about.jpg){width="70%"}
+:::
+
+::: {.incremental .column}
+-   Originally from the country where most emeralds come form. Famous for its coffee industry and famous musicians.
+-   B.Sc. in Biology and Microbiology (Uniandes)
+-   M.Sc. in Palaeoecology (Uniandes) and Environmental Data Science (Cambridge) <!-- - 3rd year PhD student trying to use coding and mathematics to model the role of urban trees in making cities healtheir and more sustainable. -->
+:::
+
+## My Background
+
+![](assets/images/my_journey.png){fig-align="center" width="100%"}
+
+
+## Currently working on...
+How [trees and green infrastructure]{.green} can make cities healthier and more sustainable using machine learning on spatial data.
+
+:::{.columns}
+
+:::{.column width="30%"}
+![](assets/images/paper_framework.png){fig-align="center" style="height: 45vh; object-fit: contain;"}
+:::
+
+:::{.column width="70%"}
+![](https://ancazugo.github.io/posts/2025-09-21-weekly-notes_files/figure-html/cell-24-output-2.png)
+:::
+:::
+
+# Why
+
+## Where would you rather live?
+
+![](assets/images/low_canopy_london.png){fig-align="center" width="110%"}
+
+## Where would you rather live?
+
+![](assets/images/high_canopy_london.png){fig-align="center" width="110%"}
+
+## Where would you rather live?
+
+:::{.columns}
+
+:::{.column .incremental}
+
+![](assets/images/low_canopy_london.png)
+
+- Brent, London
+:::
+
+:::{.column .incremental}
+
+![](assets/images/high_canopy_london.png)
+
+- Hanrigey, London
+:::
+:::
+
+## [Greening]{.green} Cities Equitably
+
+::: {.columns}
+::: {.column width="50%"}
+![](https://s1.it.atcdn.net/wp-content/uploads/2014/10/Hyde-Park-2.jpg){fig-align="center" width="70%"}
+![](https://cmmodels.com/wp-content/uploads/2021/03/park-baeume-spazieren-himmel-blaetter-menschen-sommer-sonne.jpg){fig-align="center" width="70%"}
+:::
+::: {.incremental .column width="50%"}
+- Urban [Green Space]{.green} is critical for public health and climate resilience
+
+- Policies that aim to increase [green space]{.green} access are not equitable
+
+- No reproducible methods → No comparability between cities 
+
+:::
+:::
+
+## A New [Greening]{.green} Rule of Thumb
+
+![ ](https://planitgeo.com/wp-content/uploads/2024/04/3-30-300-Rule-for-Urban-Forestry.jpg.webp){fig-align="center" width="70%"}
+
+<p style="font-size: 40%; text-align: right;">
+^\*^[PlanIT Geo](https://planitgeo.com/library/urban-forestrys-new-benchmark-the-330300-rule/){target="_blank"}; [Konijnendijk, 2021](https://pubmed.ncbi.nlm.nih.gov/36042873/){target="_blank"}
+</p>
+
+## Objective 
+
+Develop a framework to measure the 3-30-300 rule with spatial data. 
+
+![](assets/images/paper_framework_city.png){fig-align="center" width="70%"}
+
+# What?
+
+## Data
+:::: {.columns}
+::: {.incremental .column width="50%"}
+### [Vector]{style="color: #0072B2"}
+![](assets/images/vector_data.png){fig-align="center"}
+:::
+
+::: {.incremental .column width="50%"}
+### [Raster]{style="color: #009E73"}
+![](assets/images/raster_data.png){fig-align="center"}
+:::
+:::
+
+## Ordnance Survey (OS) Data
+:::{.columns}
+:::{.column width="50%"}
+![](assets/images/kensington_parks.png){fig-align="center" width="50%"}
+![](assets/images/kensington_roads.png){fig-align="center" width="50%"}
+:::
+
+:::{.column width="50%"}
+- Green Space Layer
+  - 16.5 Public parks
+- Roads Layer
+  - Nodes
+  - Edges
+- National Grid Tiles
+  - 1, 5, 50, 100 km
+:::
+:::
+
+## ONS Datasets
+:::{.columns}
+:::{.column}
+![](assets/images/national_grid_output_areas.png)
+:::
+:::{.column}
+- Output Areas
+  - 32844 LSOAs
+  - 317 LADs
+  - 9 Regions
+:::
+:::
+
+## Vegetation Object Model (VOM)
+
+::: column
+![](assets/images/vom.png)
+:::
+
+::: column
+- Part of national LiDAR programme
+- 1m resolution
+- Taken in 2018-2023
+- Scraping done using ONS National Grid Tiles
+
+:::
+
+## Verisk Building Footprints
+
+::: column
+![](assets/images/kensington_buildings.png)
+:::
+
+::: column
+- \>29M Buildings in England
+- \>24.6 Residential Buildings
+- Includes variables like:
+  - Height
+  - Age
+  - Use
+  - \# Floors
+:::
+
+## Index of Multiple Deprivation (IMD)
+
+::: column
+![](assets/images/imd_map.png)
+:::
+
+::: column
+- Last release in 2019
+- 7 domains of deprivation
+  - Income
+  - Employment
+  - Education
+  - Health
+  - Crime
+  - Housing
+  - Living Environment
+:::
+
+# How?
+
+## 3 (Proximity to Trees)
+
+```{mermaid}
+%%| fig-width: 10
+
+flowchart LR
+ subgraph s1["OS National Grid Tile"]
+        n1["Tree Segmentation"]
+  end
+ subgraph s2["Building level"]
+        n2["Tree Counting"]
+  end
+s1-->s2
+```
+
+---
+
+### Tree Segmentation
+
+```{mermaid}
+%%| fig-width: 10
+
+flowchart LR
+    n1[/"VOM"/]
+    n2[/"OS 
+    National Grid"/]
+    n3["Dalponte &
+    Coomes
+    Algorithm"]
+    n4["Local Maximum 
+    Filter"]
+    n5(["~190 M 
+    tree crowns"])
+    n6[("Geometry
+    Height
+    Area")]
+    n1 --> n3
+    n2 --> n3
+    n3 --> n4
+    n4 --> n5
+    n5 --> n6
+```
+
+:::{.column width="50%"}
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/R_logo.svg/724px-R_logo.svg.png){fig-align="center" width="20%"}
+:::
+:::{.column width="50%"}
+![](https://raw.githubusercontent.com/r-lidar/lidR/master/man/figures/logo200x231.png){fig-align="center" width="20%"}
+:::
+
+---
+
+### Tree Segmentation
+
+<iframe 
+  src="https://pinea.app.carto.com/map/9096a989-bb01-40b7-bc1b-d5b79ccf5120?lat=51.494426&lng=-0.177122&zoom=10&search=south+kensington%2C+london"
+  style="border:0; width:100%; height:90%; aspect-ratio: 16/9;" 
+  allowfullscreen="" 
+  loading="lazy"
+  title="A responsive map of Cambridge University">
+</iframe>
+
+---
+
+### Tree Counting
+
+```{mermaid}
+%%| fig-width: 10
+
+flowchart LR
+    n1[/"Output Areas"/]
+    n2[/"Verisk 
+    Buildings"/]
+    n3[/"Tree 
+    crowns"/]
+    n4["Filter 
+    Buildings"]
+    n5["Buffer around 
+    building centroid"]
+    n6["Trees at 
+    different radii"]
+    n7[("Buffer diameter
+    # trees per distance")]
+    n1 --> n4
+    n2 --> n4
+    n3 --> n5
+    n4 --> n5
+    n5 --> n6
+    n6 --> n7
+```
+
+:::{.column width="50%"}
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/1200px-Python-logo-notext.svg.png){fig-align="center" width="20%"}
+:::
+:::{.column width="50%"}
+![](https://raw.githubusercontent.com/apache/sedona/master/docs/image/sedona_logo.png){fig-align="center" width="70%"}
+:::
+
+---
+
+## 3 (Proximity to Trees)
+
+![](assets/images/paper_framework_3.png)
+
+## 30 (Canopy Cover)
+
+```{mermaid}
+flowchart LR
+    n1[/"VOM"/]
+    n2[/"Output Areas"/]
+    n3["Binarisation 
+    1 = if pixel in [3, 60]"]
+    n4(["Count pixels 
+    per boundary"])
+    n5[("Output Area Size
+    Canopy Cover (%)")]
+    n1 --> n3
+    n2 --> n4
+    n3 --> n4
+    n4 --> n5
+```
+
+:::{.column width="50%"}
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/1200px-Python-logo-notext.svg.png){fig-align="center" width="20%"}
+:::
+:::{.column width="50%"}
+![](https://docs.xarray.dev/en/stable/_static/logos/Xarray_Logo_RGB_Final.png){fig-align="center" width="70%"}
+:::
+
+## 30 (Canopy Cover)
+
+![](assets/images/paper_framework_30.png)
+
+## 300 (Access to Green Space)
+
+```{mermaid}
+%%| fig-height: 4
+
+flowchart LR
+    i1[/"Verisk Buildings"/]
+    i2[/"OS Green Space"/]
+    i3[/"OS Roads"/]
+    i4["ONS Boundaries"]
+    p1["Filter by 
+    LAD"]
+    p2["Get graph 
+    of roads"]
+    p3["Closest node to 
+    park and building"]
+    i1 --> p1
+    i2 --> p1
+    i4 --> p1
+    i3 --> p2
+    p1 --> p2
+    p2 --> p3
+```
+
+```{mermaid}
+%%| fig-height: 2
+
+flowchart LR
+    p3["Closest node to 
+    park and building"]
+    p4["Shortest path 
+    between nodes 
+    (Djikstra)"]
+    o1(["Network Distance"])
+    d1[("Network Distance
+    'Crow flies' Distance")]
+
+    p3 --> p4
+    p4 --> o1
+    o1 --> d1
+```
+
+## 300 (Access to Green Space)
+
+![](assets/images/paper_framework_300.png)
+
+## 300 (Access to Green Space)
+![](https://ancazugo.github.io/assets/images/projects/phd-blog/2025-04-27-week.png)
+
+## Measuring Inequality (Gini Index)
+
+![](https://www.imf.org/-/media/Images/IMF/Topics/Inequality/gini-coefficient-of-inequality.ashx?h=208&w=601)
+
+<p style="font-size: 40%; text-align: right;">
+^\*^[IMF](https://www.imf.org/en/Topics/Inequality/introduction-to-inequality){target="_blank"}
+</p>
+
+## Measuring Inequality (Gini Index)
+![](assets/images/tree_count_slope_plots.png){fig-align="center" width="100%"}
+
+# Results!
+
+## 3-30-300 Attainment
+![](assets/images/population_summary_prc_plot.png){fig-align="center" width="100%"}
+
+## 3-30-300 and Inequality
+![](assets/images/t3_30_300_gini_lsoa_map.png){fig-align="center" width="100%"}
+
+## Aggregated
+
+<iframe 
+  src="https://pinea.app.carto.com/map/b3266c6b-4a59-429f-9788-dd702c5a82d2?lat=51.492614&lng=-0.185611&zoom=11"
+  style="border:0; width:100%; height:90%; aspect-ratio: 16/9;" 
+  allowfullscreen="" 
+  loading="lazy"
+  title="A responsive map of Cambridge University">
+</iframe>
+
+## Contact
+![](assets/images/qr_website.png){fig-align="center" width="30%"}
