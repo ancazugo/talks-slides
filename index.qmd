@@ -1,0 +1,17 @@
+---
+title: "Talks"
+comments: false
+listing:
+  contents: "*.qmd"
+  sort: "date desc"
+  type: "grid"
+  categories: true
+  sort-ui: true
+  filter-ui: true
+  page-size: 2
+  grid-columns: 2
+  image-placeholder: ../assets/images/home.png
+  fields: [image, date, title, categories, author, reading-time]
+---
+
+Here you can find the slides to some of the talks I've given throughout my professional career.
