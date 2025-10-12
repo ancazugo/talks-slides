@@ -1,0 +1,322 @@
+---
+title: "Scaling the [Urban Forest]{.green}" 
+subtitle: "An Integrated Framework for Managing Cities by Fusing Raster and Vector Data in England"
+author: "<u>Zúñiga-González A. C</u>, Madhavapeddy A, Bardhan R."
+institute: University of Cambridge
+date: "10/13/2025"
+slide-number: c/t
+format: 
+    revealjs: 
+        theme: [simple, assets/styles/custom.scss]
+        logo: assets/images/logos.png
+        incremental: true
+mermaid:
+    theme: forest
+    look: handDrawn
+mermaid-format: svg
+extensions:
+  animate:
+    delay: 5s
+    duration: 10s
+    repeat: 3
+---
+
+## Why Urban Trees?
+
+::: {.column}
+- Multiple ecosystem services
+    - Nature-based solution
+- 🇸🇬 is a prime example
+    - 95% of native forest was destroyed
+    - Greening policies have made it a [["City in a Garden"]{.green}](https://knowledge.csc.gov.sg/world-cities-summit-issue/a-city-in-a-garden/)
+
+:::
+::: {.column}
+![](assets/images/singapore_street.jpg){fig-align="center" width="80%"}
+:::
+
+## A New [Greening]{.green} Rule of Thumb
+
+![ ](https://planitgeo.com/wp-content/uploads/2024/04/3-30-300-Rule-for-Urban-Forestry.jpg.webp){fig-align="center" width="70%"}
+
+<p style="font-size: 40%; text-align: left;">
+^\*^[PlanIT Geo](https://planitgeo.com/library/urban-forestrys-new-benchmark-the-330300-rule/){target="_blank"}; [Konijnendijk, 2021](https://pubmed.ncbi.nlm.nih.gov/36042873/){target="_blank"}
+</p>
+
+## Computational Challenge
+
+::: {.column}
+### Data Variety
+
+![](assets/images/data_type.png)
+:::
+
+::: {.column .incremental}
+### Scale
+
+- \~29 M buildings (\>24 M residential)
+- \>3 M roads
+- 16.5 public parks
+- [**~190 M trees**]{.green}
+:::
+
+## [Tree]{.green} Segmentation
+![](assets/images/tree_demo.gif){fig-align="center"}
+
+## [3]{.green} ([Tree]{.green} proximity)
+
+::: {.column width="60%"}
+![](assets/images/paper_framework_3.png){fig-align="center"}
+<!-- TODO: Add the tree stuff in the diagram -->
+<!-- - KDBTree Spatial Indexing
+- QuadTree Partitioning -->
+:::
+::: {.column width="40%"}
+```{mermaid}
+%%| fig-width: 4
+
+flowchart TB
+    n3["Dalponte & Coomes
+    Algorithm"]
+    n4["Local Maximum Filter"]
+    n5(["~190 M 
+    tree crowns"])
+    n6[("Geometry
+    Height
+    Area")]
+    n3 --> n4
+    n4 --> n5
+    n5 --> n6
+```
+:::
+
+## [3]{.green} ([Tree]{.green} proximity)
+
+::: {.column width="60%"}
+![](assets/images/poster_3.png){fig-align="center"}
+:::
+
+::: {.column width="40%"}
+```{mermaid}
+%%| fig-width: 4
+
+flowchart TB
+    n3["Dalponte & Coomes
+    Algorithm"]
+    n4["Local Maximum Filter"]
+    n5(["~190 M 
+    tree crowns"])
+    n6[("Geometry
+    Height
+    Area")]
+    n3 --> n4
+    n4 --> n5
+    n5 --> n6
+```
+:::
+
+## [30]{.green} ([Canopy]{.green} cover)
+
+::: {.column width="60%"}
+![](assets/images/paper_framework_30.png){fig-align="center"}
+:::
+::: {.column width="40%"}
+```{mermaid}
+%%| fig-width: 4
+
+flowchart TB
+    n3["Binarisation 
+    1 = if pixel in [3, 60]"]
+    n4(["Count pixels 
+    per boundary"])
+    n5[("ROI
+    Canopy Cover (%)")]
+    n3 --> n4
+    n4 --> n5
+```
+:::
+
+## [30]{.green} ([Canopy]{.green} cover)
+
+::: {.column width="60%"}
+![](assets/images/poster_30.png){fig-align="center"}
+:::
+::: {.column width="40%"}
+```{mermaid}
+%%| fig-width: 4
+
+flowchart TB
+    n3["Binarisation 
+    1 = if pixel in [3, 60]"]
+    n4(["Count pixels 
+    per boundary"])
+    n5[("ROI
+    Canopy Cover (%)")]
+    n3 --> n4
+    n4 --> n5
+```
+:::
+
+## [300]{.green} (Distance to closest [public park]{.green})
+
+::: {.column width="60%"}
+![](assets/images/paper_framework_300.png){fig-align="center"}
+:::
+::: {.column width="40%"}
+```{mermaid}
+%%| fig-width: 4
+
+flowchart TB
+    p2["Graph of roads"]
+    p3["Closest node to each
+    park and building"]
+    p4["Shortest path 
+    between nodes 
+    (Djikstra)"]
+    o1[(Network Distance)]
+
+    p3 --> p4
+    p4 --> o1
+    p2 --> p3
+```
+:::
+
+## [300]{.green} (Distance to closest [public park]{.green})
+
+::: {.column width="60%"}
+![](assets/images/poster_300.png){fig-align="center"}
+:::
+::: {.column width="40%"}
+```{mermaid}
+%%| fig-width: 4
+
+flowchart TB
+    p2["Graph of roads"]
+    p3["Closest node to each
+    park and building"]
+    p4["Shortest path 
+    between nodes 
+    (Djikstra)"]
+    o1[(Network Distance)]
+
+    p3 --> p4
+    p4 --> o1
+    p2 --> p3
+```
+:::
+
+## Spectral Indices
+
+::: {.column width="60%"}
+![](assets/images/paper_framework_spectral.png){fig-align="center" width="80%"}
+:::
+
+::: {.column width="40%"}
+```{mermaid}
+%%| fig-width: 4
+
+flowchart TB
+    p1["Sentinel-2 images
+     from 2024"]
+    p2["Normalized Difference 
+    of Spectral bands"]
+    p3["Median of maximum 
+    value per pixel"]
+
+    p1 --> p2
+    p2 --> p3
+```
+:::
+
+## Spectral Indices
+
+:::{.column width="33%"}
+![](assets/images/poster_ndvi.png)
+:::
+
+:::{.column width="33%"}
+![](assets/images/poster_ndwi.png)
+:::
+
+:::{.column width="33%"}
+![](assets/images/poster_ndbi.png)
+:::
+
+
+
+## [3-30-300]{.green} at a glance
+
+![](assets/images/3-30-300_demo.gif){fig-align="center"}
+
+## Conclusion {.incremental}
+
+::: column
+-   National assessment of green infrastructure
+-   Reproducible framework
+    -   OS software and data
+-   **Impact:** Evidence-based greening policies
+-   Next steps:
+    -   Apply it in other countries (OSM, )
+:::
+
+::: column
+![](assets/images/paper_framework.png){fig-align="center" width="40%"}
+:::
+
+
+## Learn more
+
+::: columns
+:::{.column style="text-align: center;"}
+![Tree Segmentation](assets/images/tree_demo-qr-code.png){fig-align="center" width="40%"}
+
+![3-30-300](assets/images/3-30-300_demo-qr-code.png){fig-align="center" width="40%"}
+:::
+
+:::{.column style="text-align: center;"}
+![Preprint](){fig-align="center" width="40%"}
+
+![This Presentation](){fig-align="center" width="40%"}
+:::
+:::
+
+# Supplementary
+
+## Tree Segmentation
+
+<iframe src="https://pinea.app.carto.com/map/9096a989-bb01-40b7-bc1b-d5b79ccf5120?lat=51.494426&amp;lng=-0.177122&amp;zoom=10&amp;search=south+kensington%2C+london" style="border:0; width:100%; height:90%; aspect-ratio: 16/9;" allowfullscreen loading="lazy" title="A responsive map of Cambridge University">
+
+## 3-30-300 at a glance
+
+<iframe src="https://pinea.app.carto.com/map/b3266c6b-4a59-429f-9788-dd702c5a82d2?lat=51.492614&amp;lng=-0.185611&amp;zoom=11" style="border:0; width:100%; height:90%; aspect-ratio: 16/9;" allowfullscreen loading="lazy" title="A responsive map of Cambridge University">
+
+</iframe>
+
+## LMF Formula
+
+$\text{LMF}(z) =
+\begin{cases} 
+\text{min_size}, & \text{if } s < \text{min_size} \\
+s, & \text{if } \text{min_size} \leq s \leq \text{max_size} \\
+\text{max_size}, & \text{if } s > \text{max_size}
+\end{cases}$
+
+Where:
+
+$$s = \left\lfloor 6 + 18 \cdot \exp\left(-\frac{(z - \mu)^2}{2\sigma^2}\right) \right\rfloor$$
+
+---
+
+:::{.nonincremental}
+
+With:  
+
+- $z =$ canopy height at a given location 
+
+- $\mu = 18$ (mean of the Gaussian function)  
+
+- $\sigma = 7$ (spread of the Gaussian function)  
+
+- $\text{min_size} = 7$ (minimum search window size)  
+
+- $\text{max_size} = 0.7 \times P_{95}(z)$ (maximum search window based on the 95th percentile)
