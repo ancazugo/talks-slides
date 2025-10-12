@@ -1,1 +1,8 @@
-
+/.quarto/
+/_site
+*.DS_Store
+*_files/
+*.html
+.Rproj.user
+*.Rproj
+.Rhistory
